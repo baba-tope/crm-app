@@ -7,7 +7,7 @@ import { z } from 'zod'
 const contactSchema = z.object({
   firstName: z.string().min(1).optional(),
   lastName: z.string().min(1).optional(),
-  email: z.string().email().optional(),
+  email: z.email().optional(),
   phone: z.string().min(10).optional(),
   address: z.string().optional(),
   city: z.string().optional(),
@@ -70,7 +70,7 @@ export async function PATCH(
   } catch (_error) {
     if (_error instanceof z.ZodError) {
       return NextResponse.json(
-        { error: 'Invalid input', details: _error.errors },
+        { error: 'Invalid input', details: _error.issues },
         { status: 400 }
       )
     }
