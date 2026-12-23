@@ -11,7 +11,7 @@ const toLowerTrim = (v: unknown) => (typeof v === 'string' ? v.trim().toLowerCas
 const passwordPolicy = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{12,60}$/
 
 const registerSchema = z.object({
-  email: z.preprocess(toLowerTrim, z.string().email().max(254)),
+  email: z.preprocess(toLowerTrim, z.email().max(254)),
   name: z.preprocess(
     trim,
     z
@@ -65,7 +65,7 @@ export async function POST(request: Request) {
   } catch (error) {
     if (error instanceof z.ZodError) {
       return NextResponse.json(
-        { error: 'Invalid input', details: error.errors },
+        { error: 'Invalid input', details: error.issues },
         { status: 400 }
       )
     }

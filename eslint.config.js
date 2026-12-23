@@ -1,4 +1,4 @@
-// Flat config for ESLint v9 and Next.js 15
+// Flat config for ESLint v9 and Next.js 16
 import js from '@eslint/js'
 import typescript from '@typescript-eslint/eslint-plugin'
 import tsParser from '@typescript-eslint/parser'
@@ -46,6 +46,6 @@ export default [
     },
   },
   {
-    ignores: ['.next/**', 'node_modules/**', 'out/**', 'build/**', '.vercel/**'],
+    ignores: ['.next/**', 'node_modules/**', 'out/**', 'build/**', '.vercel/**', 'src/generated/**'],
   },
 ]
